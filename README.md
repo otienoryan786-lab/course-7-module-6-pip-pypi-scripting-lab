@@ -1,4 +1,3 @@
-
 # Module Lab: Automating Python Projects with Pip, PyPi & Scripting
 
 ## Learning Goals
@@ -146,3 +145,88 @@ After completing this lab, you will:
 ✅ Structure projects for portability and collaboration
 
 These scripting and packaging skills are essential for building automation tools and working in modern Python development workflows.
+
+---
+
+## My Solution
+
+### Project structure
+
+```
+.
+├── lib/
+│   └── generate_log.py      # generate_log() and fetch_data()
+├── testing/
+│   └── test_generate_log.py # provided tests
+├── requirements.txt         # pinned dependencies
+├── pytest.ini
+└── README.md
+```
+
+### What `lib/generate_log.py` contains
+
+- `generate_log(data)`
+  - Raises `ValueError` if `data` is not a list.
+  - Creates a file named `log_YYYYMMDD.txt` using today's date.
+  - Writes each entry on its own line. An empty list creates an empty file.
+  - Prints a confirmation message with the filename and returns the filename.
+- `fetch_data()`
+  - Uses the third-party `requests` package to fetch a post from a public API
+    (`https://jsonplaceholder.typicode.com/posts/1`).
+  - Returns the JSON data, or an empty dictionary if the request fails.
+- Script logic is wrapped in `if __name__ == "__main__":` so the file can be run
+  from the command line or imported without side effects.
+
+### Dependencies
+
+External packages are installed with pip and tracked in `requirements.txt`:
+
+```bash
+pip install requests
+pip freeze > requirements.txt
+```
+
+To recreate the environment on another machine:
+
+```bash
+python -m venv venv
+venv\Scripts\activate          # Windows
+source venv/bin/activate       # macOS/Linux
+pip install -r requirements.txt
+```
+
+### Running the script
+
+```bash
+python lib/generate_log.py
+```
+
+This writes a `log_YYYYMMDD.txt` file and prints:
+
+```
+Log written to log_YYYYMMDD.txt
+```
+
+### Running the tests
+
+```bash
+python -m pytest
+```
+
+The tests check that the log file is created, that its name follows the
+`log_YYYYMMDD.txt` pattern, that its contents match the input list, that a
+`ValueError` is raised for non-list input, and that an empty list creates an
+empty file.
+
+### Git workflow used
+
+```bash
+git checkout -b feature-automation-tool
+git add .
+git commit -m "Add automation script with API and file output"
+git push origin feature-automation-tool
+# open a Pull Request on GitHub and merge it into main
+git checkout main
+git pull origin main
+git branch -d feature-automation-tool
+```
