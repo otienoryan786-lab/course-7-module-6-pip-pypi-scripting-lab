@@ -3,7 +3,7 @@
 import os
 import pytest
 from datetime import datetime
-from lib.generate_log import generate_log
+from lib.generate_log import fetch_data, generate_log
 
 @pytest.fixture
 def log_data():
@@ -43,3 +43,21 @@ def test_empty_log_list_creates_empty_file():
         content = file.read()
     assert content == ""
     os.remove(filename)
+
+
+def test_fetch_data_returns_json_payload(monkeypatch):
+    """Test that fetch_data calls response.json() and returns its payload."""
+    payload = {"title": "Fetched title"}
+
+    class FakeResponse:
+        status_code = 200
+
+        def json(self):
+            return payload
+
+    monkeypatch.setattr(
+        "lib.generate_log.requests.get",
+        lambda url: FakeResponse(),
+    )
+
+    assert fetch_data() == payload
