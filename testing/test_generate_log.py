@@ -3,6 +3,7 @@
 import os
 import pytest
 from datetime import datetime
+import generate_log as top_level_generate_log
 from lib.generate_log import fetch_data, generate_log
 
 @pytest.fixture
@@ -61,3 +62,8 @@ def test_fetch_data_returns_json_payload(monkeypatch):
     )
 
     assert fetch_data() == payload
+
+
+def test_top_level_generate_log_import():
+    """Test that the expected top-level module exposes generate_log."""
+    assert top_level_generate_log.generate_log is generate_log
